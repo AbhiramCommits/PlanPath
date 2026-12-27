@@ -7,12 +7,13 @@
     "packages/client"
   ],
   "scripts": {
-    "dev": "pnpm --parallel --filter server --filter client dev",
+    "build:shared": "pnpm --filter @planpath/shared build",
+    "dev": "pnpm build:shared && pnpm --parallel --filter server --filter client dev",
     "build": "pnpm -r build",
-    "test": "pnpm -r test",
+    "test": "pnpm build:shared && pnpm -r test",
     "test:e2e": "playwright test",
     "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm build:shared && pnpm -r typecheck"
   },
   "dependencies": {
     "@fastify/cors": "^9.0.1",
